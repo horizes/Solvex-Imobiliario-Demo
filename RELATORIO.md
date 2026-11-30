@@ -6,6 +6,8 @@ O Solvex Imobiliário é a entrega funcional do plano Essencial para duas opera�
 
 A Solvex aparece somente como responsável pelo projeto no repositório e neste relatório. A experiência pública usa identidades próprias: Vértice Leilões e Morada Imóveis, com paletas e mensagens distintas.
 
+Em novembro de 2026, todos os ambientes foram repaginados com uma direção visual editorial: fotografias imobiliárias reais, tipografia com serifa nos pontos de comunicação, paleta mineral, seções menos fragmentadas e painel administrativo mais contido. O objetivo foi eliminar aparência de template genérico e aproximar a entrega de uma marca imobiliária profissional.
+
 ## Conteúdo entregue
 
 | Área | Entrega |

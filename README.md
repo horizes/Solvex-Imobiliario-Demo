@@ -4,6 +4,8 @@ Implementação estática do plano Essencial descrito na proposta da Solvex Tech
 
 A identidade exibida ao público é independente da Solvex: **Vértice Leilões** usa verde profundo e dourado; **Morada Imóveis** usa azul e terracota. O painel adota uma marca neutra de Gestão Imobiliária.
 
+A versão atual usa direção editorial, fotografia arquitetônica real, tipografia sóbria e componentes discretos. As fontes das imagens estão documentadas em `CREDITOS.md`.
+
 ## Acessos publicados
 
 - Site principal/leilões: `index.html` ou `leiloes.html`
