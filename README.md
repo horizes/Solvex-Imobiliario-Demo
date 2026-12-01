@@ -31,7 +31,9 @@ Google Agenda/Meet, links diretos de WhatsApp, a busca pública da Caixa e o rad
 
 Recursos que exigem contrato, credenciais ou cobrança ficam identificados como **Em breve**: WhatsApp Business API + IA, API nacional completa de leilões, assinatura eletrônica e ativação de anúncios.
 
-O GitHub Pages não fornece banco de dados nem autenticação. Por isso, a central guarda dados no navegador (`localStorage`). Para produção multiusuário, será necessário contratar e configurar backend seguro.
+O GitHub Pages não fornece banco de dados nem autenticação. A central continua guardando os dados operacionais no navegador (`localStorage`), mas o projeto agora inclui uma camada Supabase para proteger chamadas de API: login por e-mail, lista de usuários autorizados, validação de filtros, limite de 60 consultas por hora, cache e segredos exclusivamente no servidor. A busca pública continua funcionando enquanto essa camada aguarda a vinculação do projeto Supabase.
+
+Nenhuma chave privada deve ser publicada no repositório. Somente a URL e a chave `publishable` do Supabase podem ficar no site; `service_role` e credenciais de fornecedores permanecem nos segredos do backend.
 
 ## Desenvolvimento
 
