@@ -6,7 +6,7 @@ O Solvex Imobiliário é a entrega funcional do plano Essencial para duas opera�
 
 A Solvex aparece somente como responsável pelo projeto no repositório e neste relatório. A experiência pública usa identidades próprias: Vértice Leilões e Morada Imóveis, com paletas e mensagens distintas.
 
-Em novembro de 2026, todos os ambientes foram repaginados com uma direção visual editorial: fotografias imobiliárias reais, tipografia com serifa nos pontos de comunicação, paleta mineral, seções menos fragmentadas e painel administrativo mais contido. O objetivo foi eliminar aparência de template genérico e aproximar a entrega de uma marca imobiliária profissional.
+Em dezembro de 2026, todos os ambientes foram consolidados em jornadas mais concisas e coerentes. A direção visual editorial combina fotografias imobiliárias, tipografia com serifa, paleta mineral e movimento discreto. Entradas suaves, profundidade nas imagens, menu adaptável e microinterações foram implementados com respeito à preferência de redução de movimento.
 
 A direção foi refinada após pesquisa de experiências digitais de Sotheby's International Realty, SERHANT., Compass, Bossa Nova Sotheby's e Luxury Properties Brasil. O projeto absorve padrões de hierarquia, fotografia, busca e conversão, sem reproduzir identidade, textos ou componentes proprietários dessas marcas. A síntese está em `PESQUISA_VISUAL.md`.
 
@@ -20,14 +20,14 @@ A direção foi refinada após pesquisa de experiências digitais de Sotheby's I
 | Curadoria | Seleções vinculadas ao cliente, link compartilhável e retorno de favoritos |
 | Financeiro | Simulação das modalidades de 20% sobre arremate e 50% sobre lucro |
 | Documentos | Propostas e contratos editáveis, impressão e link externo |
-| Agenda | Reserva de horários, proteção contra conflito, ICS, Google Agenda e Meet |
+| Agenda | Solicitação pública registrada no servidor, confirmação pela equipe, agenda local, exportação ICS e links para Google Agenda e Meet |
 | Atendimento | Triagem inicial por regras e encaminhamento ao WhatsApp |
-| Divulgação | Planejamento de Google Ads, Meta Ads, palavras-chave e conteúdo |
+| Divulgação | Google Ads, Meta Ads, SEO, Google Perfil da Empresa, checklist e roteiros de conteúdo |
 | Aplicativo | PWA, uso responsivo e cache offline após o primeiro acesso |
 
 ## Estado das integrações
 
-- **Pronto:** Google Agenda, criação de reunião no Google Meet, exportação ICS, PWA, SEO, backup, busca automática da Caixa e radar nacional incorporado.
+- **Pronto:** links para Google Agenda e Meet, exportação ICS, PWA, SEO, backup, busca automática da Caixa integrada ao painel e acesso ao radar nacional.
 - **Configurar:** número de WhatsApp direto e e-mail comercial.
 - **Em breve:** WhatsApp Business API + IA, API nacional completa de leilões, assinatura eletrônica e ativação das campanhas pagas. Esses itens dependem de contas, contratos, credenciais ou verba externa.
 
@@ -35,7 +35,7 @@ O radar nacional gratuito permite descobrir oportunidades das principais fontes 
 
 ## Limite técnico da versão Pages
 
-Os dados ficam apenas no navegador do dispositivo. Não há login nem sincronização entre usuários porque o GitHub Pages hospeda somente arquivos estáticos. O projeto inclui exportação/importação de backup para reduzir esse risco sem expor segredos.
+Os formulários e pedidos de agendamento dos dois sites são registrados no Supabase. Contas autorizadas podem importar as solicitações pelo CRM. Edições no funil, documentos e agenda interna permanecem no navegador e podem ser preservados por backup. A sincronização automática de alterações entre dispositivos e com o Google Agenda não está ativa.
 
 ## Verificação
 
