@@ -8,6 +8,8 @@ A Solvex aparece somente como responsável pelo projeto no repositório e neste 
 
 Em novembro de 2026, todos os ambientes foram repaginados com uma direção visual editorial: fotografias imobiliárias reais, tipografia com serifa nos pontos de comunicação, paleta mineral, seções menos fragmentadas e painel administrativo mais contido. O objetivo foi eliminar aparência de template genérico e aproximar a entrega de uma marca imobiliária profissional.
 
+A direção foi refinada após pesquisa de experiências digitais de Sotheby's International Realty, SERHANT., Compass, Bossa Nova Sotheby's e Luxury Properties Brasil. O projeto absorve padrões de hierarquia, fotografia, busca e conversão, sem reproduzir identidade, textos ou componentes proprietários dessas marcas. A síntese está em `PESQUISA_VISUAL.md`.
+
 ## Conteúdo entregue
 
 | Área | Entrega |
