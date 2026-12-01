@@ -16,7 +16,8 @@ A direção foi refinada após pesquisa de experiências digitais de Sotheby's I
 | --- | --- |
 | Sites públicos | Jornadas de leilões e corretagem, SEO, formulários e agendamento |
 | CRM | Funis separados, edição de contatos, CSV e backup |
-| Imóveis | Catálogo local, cadastro, CSV, filtros e dossiê imprimível |
+| Imóveis | Busca automática da Caixa, radar nacional, cadastro por link, CSV, filtros e dossiê imprimível |
+| Curadoria | Seleções vinculadas ao cliente, link compartilhável e retorno de favoritos |
 | Financeiro | Simulação das modalidades de 20% sobre arremate e 50% sobre lucro |
 | Documentos | Propostas e contratos editáveis, impressão e link externo |
 | Agenda | Reserva de horários, proteção contra conflito, ICS, Google Agenda e Meet |
@@ -26,9 +27,11 @@ A direção foi refinada após pesquisa de experiências digitais de Sotheby's I
 
 ## Estado das integrações
 
-- **Pronto:** Google Agenda, criação de reunião no Google Meet, exportação ICS, PWA, SEO e backup.
+- **Pronto:** Google Agenda, criação de reunião no Google Meet, exportação ICS, PWA, SEO, backup, busca automática da Caixa e radar nacional incorporado.
 - **Configurar:** número de WhatsApp direto e e-mail comercial.
-- **Em breve:** WhatsApp Business API + IA, fonte licenciada de imóveis, assinatura eletrônica e ativação das campanhas pagas. Esses itens dependem de contas, contratos, credenciais ou verba externa.
+- **Em breve:** WhatsApp Business API + IA, API nacional completa de leilões, assinatura eletrônica e ativação das campanhas pagas. Esses itens dependem de contas, contratos, credenciais ou verba externa.
+
+O radar nacional gratuito permite descobrir oportunidades das principais fontes acompanhadas pelo agregador e o cadastro por link permite incluí-las na curadoria. A integração completa — com filtros, importação automática e histórico para todas as fontes — depende da contratação de uma API licenciada e de backend seguro para a chave.
 
 ## Limite técnico da versão Pages
 
