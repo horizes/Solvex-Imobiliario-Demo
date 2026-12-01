@@ -1,4 +1,4 @@
-const cacheName='gestao-imobiliaria-v7';
+const cacheName='gestao-imobiliaria-v8';
 const assets=['./','./index.html','./leiloes.html','./corretagem.html','./painel.html','./manifest.webmanifest','./icon.svg','./robots.txt','./sitemap.xml','./assets/hero-leiloes.jpg','./assets/hero-corretagem.jpg','./assets/imovel-casa.jpg','./assets/imovel-interior.jpg','./assets/imovel-edificio.jpg'];
 assets.push('./assets/newsreader.woff2','./assets/source-sans-3.woff2');
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets)).then(()=>self.skipWaiting())));

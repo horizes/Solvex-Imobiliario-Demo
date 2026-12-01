@@ -176,16 +176,32 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .public h1, .public h2, .public h3, .public .price, .booking-wrap > h1,
 .layout .heading h1, .previewDoc h2 { font-family: var(--serif); font-weight: 500; }
 
-.editorial-site { --paper: #edf0e9; --accent: #224535; --rule: #b9c5ba; background: var(--paper); }
-.editorial-site.broker { --paper: #f5eee5; --accent: #6c382d; --rule: #cbb8ac; }
+.editorial-site {
+  --paper: #f7f7f2;
+  --accent: #203c32;
+  --rule: #c4ccc1;
+  --metal: #d6c29a;
+  --night: #14251f;
+  background: var(--paper);
+}
+.editorial-site.broker {
+  --paper: #faf6ef;
+  --accent: #643d2c;
+  --rule: #d7cabc;
+  --metal: #e1c1a2;
+  --night: #2e211b;
+}
 .editorial-inner { width: min(90%, 1280px); margin-inline: auto; }
+.site-opening { position: relative; isolation: isolate; overflow: hidden; color: #fffdf7; background: var(--night); }
 .site-header {
-  min-height: 78px;
+  position: relative;
+  z-index: 1;
+  min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid #fff7e54d;
 }
 .site-wordmark { font: 500 1.55rem/1.1 var(--serif); text-decoration: none; color: var(--accent); }
 .public.editorial-site .btn { border-radius: 2px; background: var(--accent); color: #fff; font-size: 1rem; }
@@ -196,30 +212,35 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .public.editorial-site .btn:hover { transform: none; box-shadow: 0 0 0 1px currentColor; }
 .public.editorial-site .text-button:hover { box-shadow: none; }
 
-.editorial-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 82px);
-  padding-block: clamp(28px, 5vw, 70px);
+.site-opening .site-wordmark { color: #fffdf7; }
+.public.editorial-site .site-opening .text-button { color: #fffdf7; }
+.public.editorial-site .site-opening .btn.secondary {
+  color: #fffdf7;
+  border-color: #fff7e58c;
+  background: #191a162b;
 }
-.broker .editorial-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-.broker .editorial-photo { grid-column: 1; grid-row: 1; }
-.broker .editorial-intro { grid-column: 2; }
+.public.editorial-site .site-opening .btn.secondary:hover { background: #191a1673; }
+.public.editorial-site .hero-actions .btn:not(.secondary) { background: var(--metal); color: #231e17; }
+.public.editorial-site .hero-actions .btn { min-height: 50px; padding-inline: 19px; }
+.editorial-hero { position: relative; min-height: clamp(545px, 74svh, 790px); display: flex; align-items: end; padding-block: 64px clamp(58px, 8vw, 112px); }
+.editorial-intro { min-width: 0; width: min(100%, 740px); }
 .editorial-intro h1 {
-  color: var(--accent);
-  font-size: clamp(2.75rem, 5.9vw, 5.8rem);
-  line-height: .98;
+  color: #fffdf7;
+  font-size: clamp(3.35rem, 7.15vw, 7.25rem);
+  line-height: .96;
   letter-spacing: -.04em;
-  max-width: 12ch;
+  max-width: 15ch;
+  text-wrap: balance;
   overflow-wrap: break-word;
 }
-.editorial-intro p { font-size: clamp(1.13rem, 1.6vw, 1.35rem); max-width: 43ch; margin-block: 20px 26px; color: var(--ink); }
-.editorial-photo { margin: 0; min-width: 0; aspect-ratio: 1.2; background: var(--rule); overflow: hidden; }
-.editorial-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 52%; }
-.broker .editorial-photo img { object-position: center 56%; }
-.editorial-intro { animation: editorial-entry .48s ease-out; }
-@keyframes editorial-entry { from { transform: translateY(6px); } to { transform: translateY(0); } }
+.editorial-intro p { font-size: clamp(1.13rem, 1.7vw, 1.35rem); max-width: 46ch; margin-block: 20px 26px; color: #fffdf7; }
+.editorial-photo { position: absolute; inset: 0; z-index: -1; margin: 0; overflow: hidden; }
+.editorial-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 43%; }
+.editorial-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,#101813ba,transparent 27%,#10181325 42%,#101813a6), linear-gradient(90deg,#101813e8 0%,#101813aa 42%,#10181315 85%); }
+.broker .editorial-photo img { object-position: center 54%; }
+.broker .editorial-photo::after { background: linear-gradient(180deg,#20130fb8,transparent 26%,#20130f11 45%,#20130faa), linear-gradient(90deg,#211713ed 0%,#211713aa 44%,#21171314 87%); }
+.editorial-intro { animation: editorial-entry .65s cubic-bezier(.2,.65,.25,1); }
+@keyframes editorial-entry { from { transform: translateY(15px); } to { transform: translateY(0); } }
 
 .editorial-story, .editorial-faq {
   display: grid;
@@ -232,18 +253,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .editorial-site h2 { font-size: clamp(2.05rem, 4vw, 3.75rem); color: var(--accent); line-height: 1.04; }
 .editorial-site h3 { font-size: 1.65rem; color: var(--accent); }
 .editorial-story p, .editorial-faq p { max-width: 56ch; margin-top: 8px; font-size: 1.1rem; }
-.story-topics article + article { margin-top: 23px; }
-.fee-band { background: var(--accent); color: #fff; padding-block: clamp(36px, 6vw, 78px); }
+.editorial-story { grid-template-columns: minmax(0,1fr) minmax(0,.85fr); align-items: center; padding-block: clamp(42px, 8vw, 115px); }
+.broker .story-photo { grid-column: 1; grid-row: 1; }
+.broker .story-copy { grid-column: 2; }
+.story-topics { margin-top: 28px; }
+.story-topics article { border-top: 1px solid var(--rule); padding-block: 16px; }
+.story-topics article:last-child { border-bottom: 1px solid var(--rule); }
+.story-photo { aspect-ratio: 4 / 4.5; overflow: hidden; margin: 0; background: var(--rule); }
+.story-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fee-band { background: var(--night); color: #fff; padding-block: clamp(42px, 7vw, 98px); }
 .fee-band h2, .fee-band p { color: #fff; }
 .fee-band p { margin-top: 22px; }
 .fee-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 42px; margin: 26px 0 0; }
 .fee-list div { border-top: 1px solid #ffffff66; padding-top: 16px; }
-.fee-list dt { font: 400 clamp(2.5rem, 6vw, 5.4rem)/1 var(--serif); }
-.fee-list dt span { display: inline-block; font: 400 1.12rem/1.3 var(--sans); }
+.fee-list dt { font: 400 clamp(3.5rem, 7vw, 6.25rem)/1 var(--serif); color: var(--metal); }
+.fee-list dt span { display: inline-block; font: 400 1.12rem/1.3 var(--sans); color: #fffdf7; }
 .fee-list dd { margin: 5px 0 0; font-size: 1.1rem; }
 .editorial-faq details { border-bottom: 1px solid var(--rule); padding: 10px 0 14px; }
 .editorial-faq summary { cursor: pointer; color: var(--accent); font-size: 1.13rem; font-weight: 650; }
-.site-footer { border-top: 1px solid var(--rule); padding: 30px 0 42px; }
+.site-footer { border-top: 1px solid var(--rule); padding: 36px 0 44px; background: color-mix(in srgb,var(--paper) 94%,var(--accent)); }
 .site-footer > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
 .site-footer b { font: 500 1.5rem var(--serif); color: var(--accent); }
 
@@ -254,6 +282,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .layout .sidebar .navbutton:hover, .statusrow:hover, .listrow:hover { transform: none; }
 .layout .card, .layout .banner, .layout .heading { animation: none; }
 .layout .card { border-radius: 2px; border-color: var(--line); }
+.layout .overview-metrics .kpi { border-top: 2px solid #8e7451; box-shadow: 0 4px 14px #18221c0b; }
+.layout .overview-summary { align-items: start; }
 .layout .card h2, .layout .banner h2, .layout .kpi .metric { font-family: var(--sans); }
 .layout .card h2 { font-size: 1.375rem; font-weight: 600; }
 .layout .heading h1 { font-size: clamp(2rem, 4vw, 3rem); }
@@ -294,10 +324,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .site-header .row { justify-content: flex-end; }
   .site-header .text-button { display: none; }
   .site-header .btn { white-space: normal; line-height: 1.15; }
-  .editorial-hero, .broker .editorial-hero, .editorial-story, .editorial-faq { grid-template-columns: minmax(0, 1fr); }
-  .broker .editorial-intro, .broker .editorial-photo { grid-column: auto; grid-row: auto; }
-  .editorial-intro h1 { max-width: 15ch; }
-  .editorial-photo { aspect-ratio: 1.44; }
+  .editorial-hero { min-height: clamp(485px, 76svh, 660px); padding-block: 120px 40px; }
+  .editorial-story, .editorial-faq { grid-template-columns: minmax(0, 1fr); }
+  .broker .story-copy, .broker .story-photo { grid-column: auto; grid-row: auto; }
+  .editorial-intro h1 { max-width: 14ch; font-size: clamp(2.75rem, 12vw, 4.6rem); text-wrap: wrap; }
+  .editorial-photo img { object-position: 61% 38%; }
+  .editorial-site .editorial-photo::after { background: linear-gradient(180deg,#111610bb,#11161014 27%,#11161059 43%,#111610e8 78%,#111610f8); }
+  .editorial-site.broker .editorial-photo::after { background: linear-gradient(180deg,#201612ba,#20161210 26%,#20161278 48%,#201612eb 77%,#201612fa); }
+  .story-photo { aspect-ratio: 1.35; }
   .hero-actions .btn { white-space: normal; }
   .fee-list { grid-template-columns: 1fr; }
 }
@@ -899,6 +933,7 @@ renderPublic=function(broker){
   company=broker?'broker':'auction';
   const brand=broker?data.settings.brokerName:data.settings.auctionName;
   const photo=broker?'hero-corretagem.jpg':'hero-leiloes.jpg';
+  const detailPhoto=broker?'imovel-interior.jpg':'imovel-edificio.jpg';
   const title=broker?'Venda ou alugue seu imóvel':'Compre um imóvel de leilão com assessoria';
   const intro=broker
     ? 'Informe onde fica o imóvel, suas características e quanto pretende pedir. A corretora entra em contato para orientar a venda ou a locação.'
@@ -931,16 +966,21 @@ renderPublic=function(broker){
     ['O que preciso informar para começar?','Diga quanto pretende investir, onde busca um imóvel e se a compra é para moradia ou investimento.']
   ];
   app.innerHTML=`<div class="public editorial-site ${broker?'broker':'auction'}">
+    <div class="site-opening">
     <header class="site-header editorial-inner"><a class="site-wordmark" href="${broker?'corretagem.html':'leiloes.html'}">${esc(brand)}</a>
       <nav class="row" aria-label="Navegação principal">${button('Como funciona',"document.querySelector('#how').scrollIntoView()",'text-button')}${broker?'':button('Honorários',"document.querySelector('#fees').scrollIntoView()",'text-button')}${appointment}</nav>
     </header>
+    <figure class="editorial-photo"><img src="assets/${photo}" alt="" fetchpriority="high" decoding="async"></figure>
+    <div class="editorial-hero editorial-inner">
+      <div class="editorial-intro"><h1>${title}</h1><p>${intro}</p><div class="row hero-actions">${primary}${secondary}</div></div>
+    </div>
+    </div>
     <main>
-      <section class="editorial-hero editorial-inner">
-        <div class="editorial-intro"><h1>${title}</h1><p>${intro}</p><div class="row hero-actions">${primary}${secondary}</div></div>
-        <figure class="editorial-photo"><img src="assets/${photo}" alt="" fetchpriority="high" decoding="async"></figure>
-      </section>
-      <section class="editorial-inner editorial-story" id="how"><div><h2>${broker?'Como enviar seu imóvel':'Antes do lance'}</h2><p>${description}</p></div>
-        <div class="story-topics">${topics.map(([name,body])=>`<article><h3>${name}</h3><p>${body}</p></article>`).join('')}</div>
+      <section class="editorial-inner editorial-story" id="how">
+        <div class="story-copy"><h2>${broker?'Como enviar seu imóvel':'Antes do lance'}</h2><p>${description}</p>
+          <div class="story-topics">${topics.map(([name,body])=>`<article><h3>${name}</h3><p>${body}</p></article>`).join('')}</div>
+        </div>
+        <figure class="story-photo"><img src="assets/${detailPhoto}" alt="" fetchpriority="low" decoding="async"></figure>
       </section>
       ${pricing}
       <section class="editorial-inner editorial-faq"><div><h2>Dúvidas frequentes</h2><p>${broker?'O primeiro passo é descrever o imóvel.':'O edital define as condições de cada imóvel.'}</p></div>
