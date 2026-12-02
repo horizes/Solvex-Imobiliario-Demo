@@ -74,8 +74,7 @@ body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI"
 .property-mode{padding:10px 2px 12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;font-weight:600}
 .property-mode.active{color:var(--ink);border-color:#285442}
 .property-mode:hover{text-decoration:underline;text-underline-offset:4px}
-.auto-controls{align-items:end}
-.auto-controls .field{flex:0 1 240px}
+.auto-filter-form .advanced-filters{margin-bottom:14px}
 .auto-criteria{margin-top:14px}
 
 /* Movimento editorial: discreto, responsivo e acessível */
@@ -994,7 +993,10 @@ marketing=function(){
 const propertyStates='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const manualFields={};
 const automaticResults=new Map();
-const automaticOptions={profile:'investor',state:''};
+const autoFilterDefaults={state:'',query:'',type:'',price:'',discount:'',area:'',rooms:'',parking:'',financing:false};
+const automaticOptions={profile:'investor',...autoFilterDefaults};
+const residentialTypes=['apartamento','casa','sobrado'];
+const propertyTypes={apartamento:'Apartamento',casa:'Casa',sobrado:'Sobrado',terreno:'Terreno',comercial:'Comercial',rural:'Rural'};
 const automaticMaxAge=5*60*1000;
 let lastPropertyMode='';
 
@@ -1004,12 +1006,15 @@ function stateOptions(selected=''){
 }
 
 function automaticKey(){
-  return automaticOptions.profile+':'+automaticOptions.state;
+  return JSON.stringify(automaticOptions);
 }
 
 function autoState(){
   const key=automaticKey();
-  if(!automaticResults.has(key))automaticResults.set(key,{loading:false,error:'',results:[],listDate:'',updatedAt:0});
+  if(!automaticResults.has(key)){
+    if(automaticResults.size>=24)automaticResults.delete(automaticResults.keys().next().value);
+    automaticResults.set(key,{loading:false,error:'',results:[],listDate:'',updatedAt:0});
+  }
   return automaticResults.get(key);
 }
 
@@ -1027,27 +1032,59 @@ function propertyResearchForm(){
 }
 
 function propertyAutoControls(state){
-  const investing=automaticOptions.profile==='investor';
+  const options=automaticOptions,investing=options.profile==='investor';
+  const types=Object.entries(propertyTypes).filter(([type])=>investing||residentialTypes.includes(type));
+  const numberField=(label,name,max,step=1)=>`<label class="field">${label}<input type="number" name="${name}" min="0" max="${max}" step="${step}" value="${esc(options[name])}"></label>`;
   return `<div class="preset-row">
     <button type="button" class="preset ${investing?'active':''}" aria-pressed="${investing}" onclick="chooseAutoProfile('investor')"><b>Para investir</b><span>Maiores descontos frente à avaliação</span></button>
     <button type="button" class="preset ${!investing?'active':''}" aria-pressed="${!investing}" onclick="chooseAutoProfile('home')"><b>Para morar</b><span>Menores preços entre os residenciais financiáveis</span></button>
-    </div><div class="row auto-controls">
-      <label class="field">Estado<select onchange="chooseAutoState(this.value)">${stateOptions(automaticOptions.state)}</select></label>
-      <button type="button" class="btn secondary" onclick="loadAutoProperties(true)" ${state.loading?'disabled':''}>Atualizar oportunidades</button>
-    </div>
-    <p class="compact auto-criteria">A lista é consultada ao abrir esta área. São até 12 destaques da Caixa, ordenados por ${investing?'desconto informado pela fonte':'menor preço entre casas, apartamentos e sobrados financiáveis da consulta'}. Confira o edital, os custos e a ocupação antes de decidir.</p>`;
+    </div><form class="auto-filter-form" onsubmit="applyAutoFilters(event)">
+      <div class="filters advanced-filters">
+        <label class="field">Estado<select name="state">${stateOptions(options.state)}</select></label>
+        <label class="field">Cidade, bairro ou endereço<input name="query" maxlength="100" placeholder="Ex.: Campinas ou Cambuí" value="${esc(options.query)}"></label>
+        <label class="field">Tipo de imóvel<select name="type"><option value="">Todos do perfil</option>
+          ${types.map(([type,label])=>`<option value="${type}" ${type===options.type?'selected':''}>${label}</option>`).join('')}</select></label>
+        ${numberField('Preço máximo (R$)','price',1000000000,.01)}
+        ${numberField('Desconto mínimo (%)','discount',100,.01)}
+        ${numberField('Área mínima (m²)','area',10000000,.01)}
+        ${numberField('Mínimo de quartos','rooms',100)}
+        ${numberField('Mínimo de vagas','parking',100)}
+        <label class="switch financing-switch"><input name="financing" type="checkbox" ${!investing||options.financing?'checked':''} ${!investing?'disabled':''}>Somente com financiamento</label>
+      </div>
+      <div class="row">
+        <button class="btn" type="submit">Aplicar filtros</button>
+        <button class="btn secondary" type="button" onclick="clearAutoFilters()">Limpar filtros</button>
+        <button class="btn ghost" type="button" onclick="loadAutoProperties(true)" ${state.loading?'disabled':''}>Atualizar oportunidades</button>
+      </div>
+    </form>
+    <p class="compact auto-criteria">Até 12 destaques da Caixa, ordenados por ${investing?'maior desconto':'menor preço entre residenciais financiáveis'}. Área, quartos e vagas são filtrados dentro dos até 60 imóveis retornados pela consulta. Só entram imóveis com os dados mínimos solicitados.</p>`;
 }
 
 function chooseAutoProfile(profileName){
   if(!['investor','home'].includes(profileName))return;
   automaticOptions.profile=profileName;
+  if(profileName==='home'&&!residentialTypes.includes(automaticOptions.type))automaticOptions.type='';
   filter.saved=false;
   properties();
 }
 
-function chooseAutoState(state){
-  if(state&&!propertyStates.includes(state))return;
-  automaticOptions.state=state;
+function applyAutoFilters(event){
+  event.preventDefault();
+  const fields=new FormData(event.currentTarget);
+  const state=fields.get('state'),type=fields.get('type');
+  automaticOptions.state=propertyStates.includes(state)?state:'';
+  automaticOptions.type=Object.hasOwn(propertyTypes,type)?type:'';
+  automaticOptions.query=String(fields.get('query')||'').trim();
+  for(const name of ['price','discount','area','rooms','parking']){
+    automaticOptions[name]=Number(fields.get(name))>0?String(Number(fields.get(name))):'';
+  }
+  if(automaticOptions.profile==='investor')automaticOptions.financing=fields.has('financing');
+  filter.saved=false;
+  if(autoState().error)loadAutoProperties(true);else properties();
+}
+
+function clearAutoFilters(){
+  Object.assign(automaticOptions,autoFilterDefaults);
   filter.saved=false;
   properties();
 }
@@ -1070,7 +1107,7 @@ properties=function(){
     searched?`${matches.length} ${automatic?'oportunidades em destaque':'oportunidades encontradas'}`:
     automatic?'Aguardando consulta automática':'Defina os filtros e faça uma pesquisa';
   const empty=filter.saved?'Nenhum imóvel selecionado para este cliente.':
-    automatic?state.error?'A lista não pôde ser carregada. Use Atualizar oportunidades para tentar novamente.':'Nenhum imóvel encontrado para este perfil e estado.':
+    automatic?state.error?'A lista não pôde ser carregada. Use Atualizar oportunidades para tentar novamente.':'Nenhum imóvel da consulta atende aos filtros. Experimente ampliar a região ou ajustar as características.':
     searched?'Nenhum resultado para esses filtros.':'Os resultados da pesquisa aparecem aqui.';
   const results=!filter.saved&&state.loading?Array(3).fill('<div class="result-skeleton" aria-hidden="true"><i></i><b></b><span></span><span></span></div>').join(''):
     matches.length?matches.map(propertyCard).join(''):`<div class="card empty">${empty}</div>`;
@@ -1160,18 +1197,24 @@ async function loadAutoProperties(force=false){
   if(view!=='garimpo')return;
   const state=autoState(),key=automaticKey();
   if(state.loading||(!force&&Date.now()-state.updatedAt<automaticMaxAge))return;
-  const investing=automaticOptions.profile==='investor';
+  const options={...automaticOptions};
+  const investing=options.profile==='investor';
   const params=new URLSearchParams({limite:'60',ordem:investing?'desconto':'preco-menor'});
-  if(!investing)params.set('financiamento','1');
-  if(automaticOptions.state)params.set('uf',automaticOptions.state.toLowerCase());
+  if(!investing||options.financing)params.set('financiamento','1');
+  if(options.state)params.set('uf',options.state.toLowerCase());
+  if(options.query)params.set('q',options.query);
+  if(options.type)params.set('tipo',options.type);
+  if(options.price)params.set('precoMax',options.price);
+  if(options.discount)params.set('descontoMin',options.discount);
   Object.assign(state,{loading:true,error:''});
   properties();
   try{
     const {results,listDate}=await requestCaixaProperties(params);
+    const minimums=[['area',options.area],['rooms',options.rooms],['parking',options.parking]];
     const ranked=results.filter(item=>item.price>0&&(
       investing?item.discount>0:
-      item.financing&&['apartamento','casa','sobrado'].includes(item.typeSlug)
-    ));
+      item.financing&&residentialTypes.includes(item.typeSlug)
+    )&&minimums.every(([field,min])=>!min||Number(item[field])>=Number(min)));
     ranked.sort((a,b)=>investing?b.discount-a.discount||a.price-b.price:a.price-b.price||b.discount-a.discount);
     Object.assign(state,{results:ranked.slice(0,12),listDate,updatedAt:Date.now()});
     rememberCaixaProperties(state.results);
