@@ -70,6 +70,13 @@ body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI"
 .secure-access{margin-bottom:24px}
 .secure-access .grow{flex:1;min-width:220px}
 .secure-access form.row{align-items:end}
+.property-modes{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--line);margin:0 0 22px}
+.property-mode{padding:10px 2px 12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;font-weight:600}
+.property-mode.active{color:var(--ink);border-color:#285442}
+.property-mode:hover{text-decoration:underline;text-underline-offset:4px}
+.auto-controls{align-items:end}
+.auto-controls .field{flex:0 1 240px}
+.auto-criteria{margin-top:14px}
 
 /* Movimento editorial: discreto, responsivo e acessível */
 :root{--motion-ease:cubic-bezier(.2,.7,.2,1)}
@@ -558,11 +565,12 @@ function render(){
   if(view==='booking'){renderBooking();return}
   if(view.startsWith('selection?')){renderClientSelection(view);return}
   if(view.startsWith('presentation-')){renderPresentationEssential(Number(view.split('-')[1]));return}
-  if(view==='properties'||view==='calculator')company='auction';
+  if(view==='properties'||view==='garimpo'||view==='calculator')company='auction';
   const nav=[
     ['overview','grid','Visão geral'],
     ['crm','users','Clientes e funil'],
-    ['properties','search','Imóveis e oportunidades'],
+    ['properties','search','Pesquisa de imóveis'],
+    ['garimpo','search','Curadoria de oportunidades'],
     ['calculator','calc','Simulador financeiro'],
     ['documents','file','Documentos'],
     ['agenda','cal','Agenda'],
@@ -570,9 +578,9 @@ function render(){
     ['marketing','chart','Divulgação inicial'],
     ['settings','home','Configurações']
   ];
-  app.innerHTML=`<div class="layout"><aside class="sidebar" id="sidebar">${logo()}<div class="workspace"><label>Empresa ativa</label><select aria-label="Empresa ativa" onchange="switchCompany(this.value)"><option value="auction" ${company==='auction'?'selected':''}>Assessoria de leilões</option><option value="broker" ${company==='broker'?'selected':''}>Corretagem imobiliária</option></select></div><div class="navlabel">Plano Essencial</div>${nav.filter(x=>company==='auction'||x[0]!=='properties'&&x[0]!=='calculator').map(([v,i,t])=>`<button class="navbutton ${view===v?'active':''}" onclick="route('${v}')">${icon(i)}${t}</button>`).join('')}<div class="navlabel">Sites públicos</div><button class="navbutton" onclick="route('site-auction')">${icon('external')}Site de leilões</button><button class="navbutton" onclick="route('site-broker')">${icon('external')}Site de corretagem</button><footer>Solvex Imobiliário<br>Plano Essencial · operação local</footer></aside><main class="main"><header class="top"><div class="row"><button class="btn secondary menu" aria-label="Menu" onclick="document.querySelector('#sidebar').classList.toggle('open')">${icon('menu')}</button><span class="crumb"><b>Central imobiliária</b> / ${label()}</span></div><div class="right"><span class="pill green">Plano Essencial</span>${button('Ver site',`route('site-${company}')`,'secondary small')}<div class="avatar">ST</div></div></header><section class="content" id="content"></section></main></div>`;
+  app.innerHTML=`<div class="layout"><aside class="sidebar" id="sidebar">${logo()}<div class="workspace"><label>Empresa ativa</label><select aria-label="Empresa ativa" onchange="switchCompany(this.value)"><option value="auction" ${company==='auction'?'selected':''}>Assessoria de leilões</option><option value="broker" ${company==='broker'?'selected':''}>Corretagem imobiliária</option></select></div><div class="navlabel">Plano Essencial</div>${nav.filter(x=>company==='auction'||!['properties','garimpo','calculator'].includes(x[0])).map(([v,i,t])=>`<button class="navbutton ${view===v?'active':''}" onclick="route('${v}')">${icon(i)}${t}</button>`).join('')}<div class="navlabel">Sites públicos</div><button class="navbutton" onclick="route('site-auction')">${icon('external')}Site de leilões</button><button class="navbutton" onclick="route('site-broker')">${icon('external')}Site de corretagem</button><footer>Solvex Imobiliário<br>Plano Essencial · operação local</footer></aside><main class="main"><header class="top"><div class="row"><button class="btn secondary menu" aria-label="Menu" onclick="document.querySelector('#sidebar').classList.toggle('open')">${icon('menu')}</button><span class="crumb"><b>Central imobiliária</b> / ${label()}</span></div><div class="right"><span class="pill green">Plano Essencial</span>${button('Ver site',`route('site-${company}')`,'secondary small')}<div class="avatar">ST</div></div></header><section class="content" id="content"></section></main></div>`;
   const currentLogo=document.querySelector('.sidebar .logo');if(currentLogo)currentLogo.outerHTML=brandLogo();const sidebarFooter=document.querySelector('.sidebar footer');if(sidebarFooter)sidebarFooter.innerHTML='Operação integrada<br>Plano Essencial · dados locais';const avatar=document.querySelector('.avatar');if(avatar)avatar.textContent='GI';
-  const pages={overview,crm,properties,calculator,documents,agenda,chat:chatPage,marketing,settings};
+  const pages={overview,crm,properties,garimpo:properties,calculator,documents,agenda,chat:chatPage,marketing,settings};
   (pages[view]||overview)();
   window.scrollTo(0,0);
 }
@@ -584,7 +592,7 @@ function integrationRows(){
     ['E-mail comercial',settingReady('email')?'ready':'setup','Informe o endereço de atendimento'],
     ['WhatsApp Business API + IA','soon','Serviço pago e credenciais externas'],
     ['Camada segura para APIs',secureApi.configured?'ready':'soon',secureApi.configured?'Login, limite de uso e credenciais privadas no servidor':'Backend preparado; ativação do serviço em breve'],
-    ['Busca automática · imóveis Caixa','ready',secureApi.enabled?'Consulta pela camada protegida':'API pública conectada ao garimpo'],
+    ['Busca automática · imóveis Caixa','ready',secureApi.enabled?'Consulta pela camada protegida':'Catálogo integrado à pesquisa de imóveis'],
     ['Fontes judiciais e licenciadas','soon','Cobertura adicional depende de contratação'],
     ['Assinatura eletrônica',settingReady('signatureUrl')?'ready':'soon','Fornecedor externo escolhido pela cliente'],
     ['Ativação de anúncios','soon','Exige contas aprovadas e verba de mídia']
@@ -922,36 +930,196 @@ marketing=function(){
   $('#content').innerHTML=heading('Divulgação inicial','Estratégia de lançamento para Google, Meta, perfil empresarial e redes sociais.',button('Salvar planejamento','saveMarketing()'))+`<div class="grid g2"><section class="card"><h2>Aquisição e posicionamento</h2><div class="field section"><label>Campanha no Google</label><input id="mk-google" value="${esc(data.marketing.googleCampaign)}"></div><div class="field section"><label>Campanha no Meta</label><input id="mk-meta" value="${esc(data.marketing.metaCampaign)}"></div><div class="field section"><label>Verba mensal de mídia</label><input id="mk-budget" value="${esc(data.marketing.monthlyBudget)}" placeholder="Definir com a cliente"></div><div class="field section"><label>Palavras-chave iniciais</label><textarea id="mk-keywords">${esc(data.marketing.keywords)}</textarea></div></section><section class="card"><h2>Checklist de lançamento</h2>${tasks.map((task,i)=>`<label class="task"><input type="checkbox" ${data.marketing.tasks[i]?'checked':''} onchange="data.marketing.tasks[${i}]=this.checked;persist()"><span>${task}</span></label>`).join('')}</section></div><section class="card section"><div class="cardtitle"><div><h2>Roteiros para redes sociais</h2><p>Ideias educativas e comerciais prontas para adaptar à identidade da empresa ativa.</p></div>${button('Gerar novas ideias','generateMarketingPosts()','secondary small')}</div><div class="grid g3 post-grid">${posts.map((post,index)=>`<article class="post-draft"><span>ROTEIRO ${index+1}</span><h3>${esc(post.title)}</h3><p>${esc(post.body)}</p><b>${esc(post.cta)}</b>${button('Copiar roteiro',`copyMarketingPost(${index})`,'ghost small')}</article>`).join('')}</div><div class="field section"><label>Calendário e observações</label><textarea id="mk-content">${esc(data.marketing.contentPlan)}</textarea></div></section><div class="notice section"><b>Incluído no Essencial:</b> configuração inicial, SEO, estrutura das campanhas, orientação para Google Perfil da Empresa e planejamento de conteúdo. Publicação recorrente, resposta a seguidores, verba de mídia e acompanhamento mensal não estão incluídos.</div>`;
 };
 
+const propertyStates='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+const manualFields={};
+const automaticResults=new Map();
+const automaticOptions={profile:'investor',state:''};
+const automaticMaxAge=5*60*1000;
+let lastPropertyMode='';
+
+function stateOptions(selected=''){
+  return '<option value="">Brasil inteiro</option>'+propertyStates.map(uf=>
+    `<option value="${uf}" ${uf===selected?'selected':''}>${uf}</option>`).join('');
+}
+
+function automaticKey(){
+  return automaticOptions.profile+':'+automaticOptions.state;
+}
+
+function autoState(){
+  const key=automaticKey();
+  if(!automaticResults.has(key))automaticResults.set(key,{loading:false,error:'',results:[],listDate:'',updatedAt:0});
+  return automaticResults.get(key);
+}
+
+function propertyResearchForm(){
+  return `<form class="filters advanced-filters" onsubmit="event.preventDefault();searchAutomaticProperties()">
+    <label class="field">Estado<select id="f-state">${stateOptions()}</select></label>
+    <label class="field">Cidade, bairro ou endereço<input id="f-q" maxlength="120" placeholder="Ex.: Campinas ou Cambuí"></label>
+    <label class="field">Tipo<select id="f-type"><option value="">Todos</option><option value="apartamento">Apartamento</option><option value="casa">Casa</option><option value="sobrado">Sobrado</option><option value="terreno">Terreno</option><option value="comercial">Comercial</option><option value="rural">Rural</option></select></label>
+    <label class="field">Preço máximo (R$)<input id="f-max" type="number" min="0" placeholder="300000"></label>
+    <label class="field">Desconto mínimo (%)<input id="f-discount" type="number" min="0" max="100"></label>
+    <label class="field">Ordenar por<select id="f-order"><option value="">Ordem da fonte</option><option value="desconto">Maior desconto</option><option value="preco-menor">Menor preço</option><option value="preco-maior">Maior preço</option><option value="area-maior">Maior área</option><option value="m2-menor">Menor preço por m²</option></select></label>
+    <label class="switch financing-switch"><input id="f-financing" type="checkbox">Somente financiáveis</label>
+    <button class="btn search-submit" type="submit" ${garimpo.loading?'disabled':''}>Buscar imóveis</button>
+  </form>`;
+}
+
+function propertyAutoControls(state){
+  const investing=automaticOptions.profile==='investor';
+  return `<div class="preset-row">
+    <button type="button" class="preset ${investing?'active':''}" aria-pressed="${investing}" onclick="chooseAutoProfile('investor')"><b>Para investir</b><span>Maiores descontos frente à avaliação</span></button>
+    <button type="button" class="preset ${!investing?'active':''}" aria-pressed="${!investing}" onclick="chooseAutoProfile('home')"><b>Para morar</b><span>Menores preços entre os residenciais financiáveis</span></button>
+    </div><div class="row auto-controls">
+      <label class="field">Estado<select onchange="chooseAutoState(this.value)">${stateOptions(automaticOptions.state)}</select></label>
+      <button type="button" class="btn secondary" onclick="loadAutoProperties(true)" ${state.loading?'disabled':''}>Atualizar oportunidades</button>
+    </div>
+    <p class="compact auto-criteria">A lista é consultada ao abrir esta área. São até 12 destaques da Caixa, ordenados por ${investing?'desconto informado pela fonte':'menor preço entre casas, apartamentos e sobrados financiáveis da consulta'}. Confira o edital, os custos e a ocupação antes de decidir.</p>`;
+}
+
+function chooseAutoProfile(profileName){
+  if(!['investor','home'].includes(profileName))return;
+  automaticOptions.profile=profileName;
+  filter.saved=false;
+  properties();
+}
+
+function chooseAutoState(state){
+  if(state&&!propertyStates.includes(state))return;
+  automaticOptions.state=state;
+  filter.saved=false;
+  properties();
+}
+
 properties=function(){
-  const clients=auctionClients(),client=activeGarimpoClient(),selected=clientSelectionIds();
-  if(client&&String(data.garimpoClientId)!==String(client.id))data.garimpoClientId=client.id;
-  let matches=garimpo.searched?garimpo.results:allProperties();
-  if(filter.saved)matches=allProperties().filter(p=>selected.some(id=>String(id)===String(p.id)));
-  const ufs=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
-  const previousFilters=readGarimpoFields();
-  const clientOptions=clients.map(item=>`<option value="${item.id}" ${client&&item.id===client.id?'selected':''}>${esc(item.name)} · ${esc(item.profile)}</option>`).join('');
-  const results=garimpo.loading?Array(6).fill('<div class="result-skeleton"><i></i><b></b><span></span><span></span></div>').join(''):matches.length?matches.map(propertyCard).join(''):'<div class="card empty">Nenhuma oportunidade corresponde aos critérios. Ajuste os filtros ou amplie a busca nacional.</div>';
-  const apiState=secureApi.enabled?'<span class="pill green">Consulta protegida</span>':'<span class="pill green">API conectada</span>';
-  $('#content').innerHTML=heading('Garimpo de imóveis','Busque, compare e monte uma seleção para cada cliente.',button(icon('plus')+' Cadastrar por link','newProperty()'))+`<section class="card client-workflow"><div><div class="eyebrow">CURADORIA POR CLIENTE</div><h2>Quem receberá esta seleção?</h2><p>Os imóveis escolhidos ficam organizados e prontos para compartilhar.</p></div><div class="client-tools"><div class="field"><label>Cliente</label><select id="garimpo-client" onchange="selectGarimpoClient(this.value)">${clientOptions||'<option value="">Cadastre um cliente primeiro</option>'}</select></div><div class="selection-count"><b>${selected.length}</b><span>selecionados</span></div>${button('Compartilhar','shareClientSelection()','secondary')}</div></section><section class="card unified-search"><div class="cardtitle"><div><div class="eyebrow">BUSCA AUTOMÁTICA</div><h2>Encontre oportunidades em uma única jornada</h2><p>A consulta principal usa a lista pública estruturada da Caixa e devolve resultados no padrão da sua curadoria.</p></div>${apiState}</div><div class="source-selector" aria-label="Fontes do garimpo"><div class="source-option active"><span>FONTE PRINCIPAL</span><b>Imóveis Caixa</b><small>Busca automática com filtros nacionais.</small></div><a class="source-option" href="https://www.leiloai.com/leiloes?classe=imovel" target="_blank" rel="noopener"><span>AMPLIAR BUSCA</span><b>Radar nacional</b><small>Bancos, tribunais e leiloeiros em uma nova aba.</small></a><div class="source-option muted"><span>EM BREVE</span><b>API nacional completa</b><small>Integração automática após contratação.</small></div></div><div class="preset-row"><button class="preset ${garimpo.profile==='investor'?'active':''}" onclick="applyGarimpoPreset('investor')"><b>Investidor</b><span>Maior desconto e potencial financeiro</span></button><button class="preset ${garimpo.profile==='home'?'active':''}" onclick="applyGarimpoPreset('home')"><b>Comprar para morar</b><span>Financiamento e menor preço</span></button></div><div class="filters advanced-filters"><div class="field"><label>Estado</label><select id="f-state"><option value="">Brasil inteiro</option>${ufs.map(uf=>`<option value="${uf}">${uf}</option>`).join('')}</select></div><div class="field"><label>Cidade, bairro ou endereço</label><input id="f-q" placeholder="Ex.: Campinas ou Cambuí"></div><div class="field"><label>Tipo</label><select id="f-type"><option value="">Todos</option><option value="apartamento">Apartamento</option><option value="casa">Casa</option><option value="sobrado">Sobrado</option><option value="terreno">Terreno</option><option value="comercial">Comercial</option><option value="rural">Rural</option></select></div><div class="field"><label>Preço máximo</label><input id="f-max" type="number" min="0" placeholder="300000"></div><div class="field"><label>Desconto mínimo</label><input id="f-discount" type="number" min="0" max="100" value="${garimpo.profile==='investor'?'35':''}" placeholder="30"></div><div class="field"><label>Ordenar</label><select id="f-order"><option value="${garimpo.profile==='investor'?'desconto':'preco-menor'}">${garimpo.profile==='investor'?'Maior desconto':'Menor preço'}</option><option value="preco-menor">Menor preço</option><option value="preco-maior">Maior preço</option><option value="area-maior">Maior área</option><option value="m2-menor">Menor preço por m²</option></select></div><label class="switch financing-switch"><input id="f-financing" type="checkbox" ${garimpo.profile==='home'?'checked':''}>Somente financiáveis</label><button class="btn search-submit" onclick="searchAutomaticProperties()" ${garimpo.loading?'disabled':''}>${garimpo.loading?'Consultando fontes…':'Buscar imóveis'}</button></div>${garimpo.error?`<div class="notice error-note">${esc(garimpo.error)}</div>`:''}<div class="search-summary"><div><b>${garimpo.loading?'Buscando oportunidades…':garimpo.searched?`${matches.length} oportunidades encontradas`:'Use os filtros para iniciar o garimpo.'}</b><span>${garimpo.listDate?`Lista atualizada em ${esc(garimpo.listDate.split('-').reverse().join('/'))}`:'Dados confirmados na fonte oficial antes da decisão.'}</span></div><div class="row"><label class="switch"><input type="checkbox" ${filter.saved?'checked':''} onchange="filter.saved=this.checked;properties()">Somente selecionados</label>${button('Importar CSV',"document.querySelector('#property-file').click()",'ghost small')}</div></div><input id="property-file" type="file" accept=".csv,text/csv" hidden onchange="importProperties(event)"></section><div class="grid g3 section opportunities-grid">${results}</div>`;
-  for(const [id,value] of Object.entries(previousFilters)){
-    const field=document.getElementById(id);
-    if(field.type==='checkbox')field.checked=value;else field.value=value;
+  Object.assign(manualFields,readGarimpoFields());
+  if(view!==lastPropertyMode){
+    filter.saved=false;
+    lastPropertyMode=view;
+  }
+  const automatic=view==='garimpo';
+  const client=activeGarimpoClient(),selected=clientSelectionIds();
+  const state=automatic?autoState():garimpo;
+  if(client)data.garimpoClientId=client.id;
+  const matches=filter.saved?allProperties().filter(item=>isSelectedProperty(item.id)):
+    automatic||garimpo.searched?state.results:allProperties().filter(item=>item.provider!=='caixa');
+  const searched=automatic?Boolean(state.updatedAt):garimpo.searched;
+  const summary=filter.saved?`${matches.length} imóveis na seleção`:
+    state.loading?'Consultando a lista da Caixa…':
+    searched?`${matches.length} ${automatic?'oportunidades em destaque':'oportunidades encontradas'}`:
+    automatic?'Aguardando consulta automática':'Defina os filtros e faça uma pesquisa';
+  const empty=filter.saved?'Nenhum imóvel selecionado para este cliente.':
+    automatic?state.error?'A lista não pôde ser carregada. Use Atualizar oportunidades para tentar novamente.':'Nenhum imóvel encontrado para este perfil e estado.':
+    searched?'Nenhum resultado para esses filtros.':'Os resultados da pesquisa aparecem aqui.';
+  const results=!filter.saved&&state.loading?Array(3).fill('<div class="result-skeleton" aria-hidden="true"><i></i><b></b><span></span><span></span></div>').join(''):
+    matches.length?matches.map(propertyCard).join(''):`<div class="card empty">${empty}</div>`;
+  const clients=auctionClients().map(item=>`<option value="${esc(item.id)}" ${String(client?.id)===String(item.id)?'selected':''}>${esc(item.name)} · ${esc(item.profile)}</option>`).join('');
+  const modeLink=(hash,label,active)=>`<a href="#${hash}" class="property-mode ${active?'active':''}" ${active?'aria-current="page"':''}>${label}</a>`;
+  $('#content').innerHTML=heading(
+    automatic?'Curadoria de oportunidades':'Pesquisa de imóveis',
+    automatic?'Oportunidades da Caixa ordenadas pelo objetivo escolhido.':'Busque imóveis da Caixa pelos critérios que você definir.',
+    button(icon('plus')+' Cadastrar por link','newProperty()')
+  )+`<nav class="property-modes" aria-label="Área de imóveis">${modeLink('properties','Pesquisa',!automatic)}${modeLink('garimpo','Curadoria de oportunidades',automatic)}</nav>
+  <section class="card client-workflow"><div><h2>Seleção por cliente</h2><p>Os imóveis marcados em qualquer área entram na mesma seleção.</p></div>
+    <div class="client-tools"><label class="field">Cliente<select id="garimpo-client" onchange="selectGarimpoClient(this.value)">${clients||'<option value="">Cadastre um cliente primeiro</option>'}</select></label>
+    <div class="selection-count"><b>${selected.length}</b><span>selecionados</span></div>
+    ${button('Compartilhar','shareClientSelection()','secondary')}</div>
+  </section>
+  <section class="card unified-search">
+    <div class="cardtitle"><div><h2>${automatic?'Destaques da Caixa':'Filtros da pesquisa'}</h2><p>${automatic?'A seleção é feita automaticamente conforme o perfil escolhido.':'Combine localização, tipo de imóvel e faixa de preço.'}</p></div><span class="pill green">${secureApi.enabled?'Consulta protegida':'API conectada'}</span></div>
+    ${automatic?propertyAutoControls(state):propertyResearchForm()}
+    ${state.error?`<div class="notice error-note" role="alert">${esc(state.error)}</div>`:''}
+    <div class="search-summary"><div role="status"><b>${summary}</b>
+      ${state.listDate?`<span>Data da lista: ${esc(state.listDate.split('-').reverse().join('/'))}</span>`:''}
+      ${automatic&&state.updatedAt?`<span>Última consulta: ${new Date(state.updatedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>`:''}</div>
+      <div class="row"><label class="switch"><input type="checkbox" ${filter.saved?'checked':''} onchange="filter.saved=this.checked;properties()">Somente selecionados</label>
+      ${automatic?'':button('Importar CSV',"document.querySelector('#property-file').click()",'ghost small')}</div>
+    </div>
+    <p class="compact auto-criteria"><a href="https://www.leiloai.com/leiloes?classe=imovel" target="_blank" rel="noopener">Consultar radar nacional em outra aba</a></p>
+    <input id="property-file" type="file" accept=".csv,text/csv" hidden onchange="importProperties(event)">
+  </section><div class="grid g3 section opportunities-grid" aria-busy="${state.loading}">${results}</div>`;
+  if(!automatic){
+    for(const [id,value] of Object.entries(manualFields)){
+      const field=document.getElementById(id);
+      if(!field)continue;
+      if(field.type==='checkbox')field.checked=value;else field.value=value;
+    }
+    $('.unified-search form').addEventListener('change',()=>Object.assign(manualFields,readGarimpoFields()));
+    $('.unified-search form').addEventListener('input',()=>Object.assign(manualFields,readGarimpoFields()));
+  }else if(!filter.saved&&!state.loading&&!state.error&&Date.now()-state.updatedAt>=automaticMaxAge){
+    loadAutoProperties();
   }
 };
 
+async function requestCaixaProperties(params){
+  let result;
+  if(secureApi.enabled)result=await secureApiFetch(params,'caixa');
+  else{
+    const response=await fetch(`${caixaApi}/imoveis?${params}`);
+    if(!response.ok)throw new Error(`Caixa retornou ${response.status}`);
+    result=await response.json();
+  }
+  if(!Array.isArray(result.resultados))throw new Error('Formato de resposta inesperado');
+  const normalized=result.resultados.map(normalizeCaixaProperty).filter(item=>Number.isSafeInteger(item.id)&&item.id>0);
+  return {results:[...new Map(normalized.map(item=>[item.id,item])).values()],listDate:result.listaGeradaEm||''};
+}
+
+function rememberCaixaProperties(results){
+  const current=new Map(allProperties().map(item=>[String(item.id),item]));
+  results.forEach(item=>current.set(String(item.id),item));
+  data.opportunities=[...current.values()];
+  persist();
+}
+
 searchAutomaticProperties=async function(){
-  if(garimpo.loading)return;
-  const params=new URLSearchParams({limite:'60'}),state=$('#f-state')?.value||'',q=$('#f-q')?.value.trim()||'',type=$('#f-type')?.value||'',max=$('#f-max')?.value||'',discount=$('#f-discount')?.value||'',order=$('#f-order')?.value||'';
-  if(state)params.set('uf',state.toLowerCase());if(q)params.set('q',q);if(type)params.set('tipo',type);if(max)params.set('precoMax',max);if(discount)params.set('descontoMin',discount);if(order)params.set('ordem',order);if($('#f-financing')?.checked)params.set('financiamento','1');
-  garimpo.loading=true;garimpo.error='';properties();
+  if(garimpo.loading||view!=='properties')return;
+  Object.assign(manualFields,readGarimpoFields());
+  const params=new URLSearchParams({limite:'60'});
+  const fields={'f-state':'uf','f-q':'q','f-type':'tipo','f-max':'precoMax','f-discount':'descontoMin','f-order':'ordem'};
+  for(const [id,key] of Object.entries(fields)){
+    const value=manualFields[id]?.trim();
+    if(value)params.set(key,key==='uf'?value.toLowerCase():value);
+  }
+  if(manualFields['f-financing'])params.set('financiamento','1');
+  filter.saved=false;
+  Object.assign(garimpo,{loading:true,error:''});
+  properties();
   try{
-    let result;
-    if(secureApi.enabled)result=await secureApiFetch(params,'caixa');
-    else{const response=await fetch(`${caixaApi}/imoveis?${params}`);if(!response.ok)throw new Error(`A fonte respondeu com o código ${response.status}`);result=await response.json()}
-    garimpo.results=(result.resultados||[]).map(normalizeCaixaProperty);garimpo.listDate=result.listaGeradaEm||'';garimpo.searched=true;
-    const map=new Map(allProperties().map(item=>[String(item.id),item]));garimpo.results.forEach(item=>map.set(String(item.id),item));data.opportunities=[...map.values()];persist();
-  }catch(error){garimpo.error='A fonte não respondeu agora. Seus dados e seleções continuam preservados; tente novamente em alguns minutos.';console.error(error)}
-  finally{garimpo.loading=false;properties()}
+    Object.assign(garimpo,await requestCaixaProperties(params),{searched:true});
+    rememberCaixaProperties(garimpo.results);
+  }catch{
+    garimpo.error='Não foi possível pesquisar na Caixa agora. Seus filtros e seleções foram mantidos.';
+  }finally{
+    garimpo.loading=false;
+    if(view==='properties')properties();
+  }
+};
+
+async function loadAutoProperties(force=false){
+  if(view!=='garimpo')return;
+  const state=autoState(),key=automaticKey();
+  if(state.loading||(!force&&Date.now()-state.updatedAt<automaticMaxAge))return;
+  const investing=automaticOptions.profile==='investor';
+  const params=new URLSearchParams({limite:'60',ordem:investing?'desconto':'preco-menor'});
+  if(!investing)params.set('financiamento','1');
+  if(automaticOptions.state)params.set('uf',automaticOptions.state.toLowerCase());
+  Object.assign(state,{loading:true,error:''});
+  properties();
+  try{
+    const {results,listDate}=await requestCaixaProperties(params);
+    const ranked=results.filter(item=>item.price>0&&(
+      investing?item.discount>0:
+      item.financing&&['apartamento','casa','sobrado'].includes(item.typeSlug)
+    ));
+    ranked.sort((a,b)=>investing?b.discount-a.discount||a.price-b.price:a.price-b.price||b.discount-a.discount);
+    Object.assign(state,{results:ranked.slice(0,12),listDate,updatedAt:Date.now()});
+    rememberCaixaProperties(state.results);
+  }catch{
+    state.error='Não foi possível atualizar as oportunidades agora.';
+  }finally{
+    state.loading=false;
+    if(view==='garimpo'&&key===automaticKey())properties();
+  }
 };
 
 renderPublic=function(broker){
