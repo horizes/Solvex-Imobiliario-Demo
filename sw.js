@@ -1,6 +1,5 @@
-const cacheName='gestao-imobiliaria-v8';
+const cacheName='gestao-imobiliaria-v9';
 const assets=['./','./index.html','./leiloes.html','./corretagem.html','./painel.html','./manifest.webmanifest','./icon.svg','./robots.txt','./sitemap.xml','./assets/hero-leiloes.jpg','./assets/hero-corretagem.jpg','./assets/imovel-casa.jpg','./assets/imovel-interior.jpg','./assets/imovel-edificio.jpg'];
-assets.push('./assets/newsreader.woff2','./assets/source-sans-3.woff2');
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==cacheName).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(fetch(event.request).then(response=>{const copy=response.clone();caches.open(cacheName).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match(event.request).then(cached=>cached||(event.request.mode==='navigate'?caches.match('./index.html'):Response.error()))));});

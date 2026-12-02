@@ -145,22 +145,8 @@ body.site-scrolled .publicbrand{transform:scale(.94);transform-origin:left cente
   .result-skeleton i{animation:none}
 }
 
-@font-face {
-  font-family: Newsreader;
-  src: url("assets/newsreader.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/source-sans-3.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :root {
-  --serif: Newsreader, Georgia, serif;
-  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
   --ink: #222a24;
   --muted: #535b55;
   --line: #d7dcd6;
@@ -174,7 +160,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 3px;
 }
 .public h1, .public h2, .public h3, .public .price, .booking-wrap > h1,
-.layout .heading h1, .previewDoc h2 { font-family: var(--serif); font-weight: 500; }
+.layout .heading h1, .previewDoc h2 { font-family: var(--sans); font-weight: 400; }
 
 .editorial-site {
   --paper: #f7f7f2;
@@ -203,7 +189,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   gap: 12px 24px;
   border-bottom: 1px solid #fff7e54d;
 }
-.site-wordmark { font: 500 1.55rem/1.1 var(--serif); text-decoration: none; color: var(--accent); }
+.site-wordmark { font: 600 1.13rem/1.22 var(--sans); text-decoration: none; color: var(--accent); }
 .public.editorial-site .btn { border-radius: 2px; background: var(--accent); color: #fff; font-size: 1rem; }
 .public.editorial-site .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .public.editorial-site .text-button { background: none; color: var(--accent); border: 0; padding: 8px; }
@@ -226,14 +212,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .editorial-intro { min-width: 0; width: min(100%, 740px); }
 .editorial-intro h1 {
   color: #fffdf7;
-  font-size: clamp(3.35rem, 7.15vw, 7.25rem);
-  line-height: .96;
+  font-size: clamp(3rem, 5.8vw, 5.5rem);
+  line-height: 1.04;
   letter-spacing: -.04em;
-  max-width: 15ch;
+  max-width: 16ch;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
-.editorial-intro p { font-size: clamp(1.13rem, 1.7vw, 1.35rem); max-width: 46ch; margin-block: 20px 26px; color: #fffdf7; }
+.editorial-intro p { font-size: clamp(1.13rem, 1.7vw, 1.35rem); max-width: 49ch; margin-block: 20px 26px; color: #fffdf7; }
 .editorial-photo { position: absolute; inset: 0; z-index: -1; margin: 0; overflow: hidden; }
 .editorial-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 43%; }
 .editorial-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,#101813ba,transparent 27%,#10181325 42%,#101813a6), linear-gradient(90deg,#101813e8 0%,#101813aa 42%,#10181315 85%); }
@@ -250,8 +236,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding-block: clamp(36px, 7vw, 88px);
   scroll-margin-top: 20px;
 }
-.editorial-site h2 { font-size: clamp(2.05rem, 4vw, 3.75rem); color: var(--accent); line-height: 1.04; }
-.editorial-site h3 { font-size: 1.65rem; color: var(--accent); }
+.editorial-site h2 { font-size: clamp(1.9rem, 3.3vw, 3.15rem); color: var(--accent); line-height: 1.04; }
+.editorial-site h3 { font-size: 1.38rem; color: var(--accent); }
 .editorial-story p, .editorial-faq p { max-width: 56ch; margin-top: 8px; font-size: 1.1rem; }
 .editorial-story { grid-template-columns: minmax(0,1fr) minmax(0,.85fr); align-items: center; padding-block: clamp(42px, 8vw, 115px); }
 .broker .story-photo { grid-column: 1; grid-row: 1; }
@@ -263,20 +249,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .story-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fee-band { background: var(--night); color: #fff; padding-block: clamp(42px, 7vw, 98px); }
 .fee-band h2, .fee-band p { color: #fff; }
-.fee-band p { margin-top: 22px; }
+.fee-band p { margin-top: 22px; max-width: 66ch; }
 .fee-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 42px; margin: 26px 0 0; }
 .fee-list div { border-top: 1px solid #ffffff66; padding-top: 16px; }
-.fee-list dt { font: 400 clamp(3.5rem, 7vw, 6.25rem)/1 var(--serif); color: var(--metal); }
+.fee-list dt { font: 500 clamp(3.1rem, 5.6vw, 5.2rem)/1 var(--sans); color: var(--metal); font-variant-numeric: tabular-nums; }
 .fee-list dt span { display: inline-block; font: 400 1.12rem/1.3 var(--sans); color: #fffdf7; }
 .fee-list dd { margin: 5px 0 0; font-size: 1.1rem; }
 .editorial-faq details { border-bottom: 1px solid var(--rule); padding: 10px 0 14px; }
 .editorial-faq summary { cursor: pointer; color: var(--accent); font-size: 1.13rem; font-weight: 650; }
 .site-footer { border-top: 1px solid var(--rule); padding: 36px 0 44px; background: color-mix(in srgb,var(--paper) 94%,var(--accent)); }
 .site-footer > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-.site-footer b { font: 500 1.5rem var(--serif); color: var(--accent); }
+.site-footer b { font: 600 1.2rem var(--sans); color: var(--accent); }
 
 .layout .sidebar { background: #1e2c26; }
-.layout .sidebar .logo b { font: 500 1.5rem/1 var(--serif); text-transform: none; }
+.layout .sidebar .logo b { font: 500 1.5rem/1 var(--sans); text-transform: none; }
 .layout .sidebar .logo small { font-family: var(--sans); }
 .layout .sidebar .navbutton { font-size: .975rem; }
 .layout .sidebar .navbutton:hover, .statusrow:hover, .listrow:hover { transform: none; }
@@ -308,12 +294,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .opportunity-card .art svg, .shared-selection .client-choice .art svg, .detail-art { display: none; }
 .opportunity-badges, .opportunity-card .art .pill, .shared-selection .client-choice .art .pill { position: static; }
 .opportunity-card .body, .shared-selection .client-choice .body { padding: 16px; }
-.shared-selection .selection-head b, .shared-selection main > h1, .selection-response h2 { font-family: var(--serif); }
+.shared-selection .selection-head b, .shared-selection main > h1, .selection-response h2 { font-family: var(--sans); }
 .shared-selection main.sectionwrap { padding-block: clamp(36px, 6vw, 76px); }
 .shared-selection .prop:hover, .layout .prop:hover { transform: none; box-shadow: none; }
 .booking-wrap > a { text-underline-offset: 4px; }
 .booking-wrap > h1 { margin-top: 18px; }
-.modalhead h2 { font: 500 1.8rem/1.05 var(--serif); }
+.modalhead h2 { font: 500 1.8rem/1.05 var(--sans); }
 .previewDoc { color: var(--ink); border: 1px solid var(--line); }
 .result-skeleton { min-height: 220px; }
 .result-skeleton i { height: 42px; }
@@ -327,7 +313,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .editorial-hero { min-height: clamp(485px, 76svh, 660px); padding-block: 120px 40px; }
   .editorial-story, .editorial-faq { grid-template-columns: minmax(0, 1fr); }
   .broker .story-copy, .broker .story-photo { grid-column: auto; grid-row: auto; }
-  .editorial-intro h1 { max-width: 14ch; font-size: clamp(2.75rem, 12vw, 4.6rem); text-wrap: wrap; }
+  .editorial-intro h1 { max-width: 17ch; font-size: clamp(2.45rem, 9.6vw, 4rem); text-wrap: wrap; }
   .editorial-photo img { object-position: 61% 38%; }
   .editorial-site .editorial-photo::after { background: linear-gradient(180deg,#111610bb,#11161014 27%,#11161059 43%,#111610e8 78%,#111610f8); }
   .editorial-site.broker .editorial-photo::after { background: linear-gradient(180deg,#201612ba,#20161210 26%,#20161278 48%,#201612eb 77%,#201612fa); }
@@ -726,7 +712,16 @@ function enhancePublic(broker){
   const publicFooter=document.querySelector('.footer');if(publicFooter)publicFooter.insertAdjacentHTML('beforebegin',`<section class="premium-contact"><div><div class="eyebrow">ATENDIMENTO RESERVADO</div><h2>${broker?'Seu imóvel merece uma estratégia bem conduzida.':'Toda boa oportunidade começa com uma análise cuidadosa.'}</h2><p>${broker?'Converse com a equipe sobre posicionamento, venda ou locação.':'Apresente seu objetivo e organize os próximos passos com a assessoria.'}</p></div><button class="btn" onclick="route('booking')">Solicitar uma conversa</button></section>`);
   document.querySelector('.public')?.insertAdjacentHTML('beforeend',`<div class="mobile-cta"><button class="btn" onclick="route('booking')">Agendar atendimento</button></div>`);
 }
-function publicLead(selected){profile=selected;showModal('Conte-nos sobre seu objetivo',`<form onsubmit="submitLead(event)">${leadFields(selected)}<button class="btn section" type="submit">Enviar interesse</button></form>`)}
+function publicLead(selected){
+  profile=selected;
+  const title=company==='broker'
+    ? (selected==='Locação'?'Imóvel para locação':'Imóvel à venda')
+    : (selected==='Moradia'?'Compra para moradia':'Compra para investimento');
+  const description=company==='broker'
+    ? 'Informe os dados do imóvel e um contato para a corretora combinar os próximos passos.'
+    : 'Informe a região e a faixa de orçamento para orientar a busca. Se precisar de financiamento, inclua isso nas preferências.';
+  showModal(title,`<p>${description}</p><form onsubmit="submitLead(event)">${leadFields(selected)}<button class="btn section" type="submit">Enviar interesse</button></form>`);
+}
 
 const previewDocumentBase=previewDocEssential;
 previewDocEssential=function(id){previewDocumentBase(id);const brand=document.querySelector('#print-doc .eyebrow');if(brand)brand.textContent=(company==='auction'?data.settings.auctionName:data.settings.brokerName).toUpperCase()};
@@ -934,36 +929,38 @@ renderPublic=function(broker){
   const brand=broker?data.settings.brokerName:data.settings.auctionName;
   const photo=broker?'hero-corretagem.jpg':'hero-leiloes.jpg';
   const detailPhoto=broker?'imovel-interior.jpg':'imovel-edificio.jpg';
-  const title=broker?'Venda ou alugue seu imóvel':'Compre um imóvel de leilão com assessoria';
+  const title=broker?'Corretagem para venda e locação':'Assessoria para comprar em leilão';
   const intro=broker
-    ? 'Informe onde fica o imóvel, suas características e quanto pretende pedir. A corretora entra em contato para orientar a venda ou a locação.'
-    : 'Ajudamos a encontrar imóveis para morar ou investir, analisar o edital e calcular quanto a compra pode custar.';
+    ? 'A primeira conversa serve para entender o imóvel, o valor que você tem em mente e o prazo para vender ou alugar. A corretora orienta a preparação do anúncio.'
+    : 'Para quem quer morar ou investir. A assessoria ajuda a selecionar imóveis, interpretar as condições do edital e estimar o custo da compra antes do lance.';
   const primary=broker?button('Quero vender',"publicLead('Venda')"):button('Quero investir',"publicLead('Investidor')");
   const secondary=broker?button('Quero alugar',"publicLead('Locação')",'secondary'):button('Quero comprar para morar',"publicLead('Moradia')",'secondary');
   const wa=whatsappUrl(`Olá! Gostaria de falar com ${brand}.`);
   const appointment=button('Solicitar atendimento',"route('booking')",'secondary');
   const description=broker
-    ? 'Você pode enviar os dados de um imóvel em qualquer estado. O cadastro é um pedido de atendimento com a corretora.'
-    : 'Antes de dar um lance, vale conferir as despesas, a ocupação do imóvel, as regras do edital e o prazo para receber as chaves.';
+    ? 'Com o bairro, a metragem e o estado de conservação, a corretora consegue avaliar o perfil do imóvel e conversar com você sobre preço, prazo e visitas.'
+    : 'O lance é só uma parte da conta. A análise reúne as condições de pagamento, as despesas da operação e a situação de ocupação do imóvel.';
   const topics=broker?[
-    ['Para vender','Informe o preço que você tem em mente, o bairro e as características do imóvel. A corretora usa esses dados para orientar a avaliação e o anúncio.'],
-    ['Para alugar','Informe o aluguel pretendido, a área e as condições do imóvel. A equipe conversa com você sobre os próximos passos para anunciar.']
+    ['Venda','Além do valor pretendido, informe se o imóvel está ocupado, se há obras em andamento e quando as visitas podem começar. Esses dados ajudam a planejar o anúncio e alinhar as expectativas de prazo.'],
+    ['Locação','Informe o aluguel pretendido, o valor do condomínio, o estado de conservação e a data em que o imóvel estará livre. Se já houver fotos, elas ajudam na preparação do anúncio.']
   ]:[
-    ['Para investir','Compare o lance e os custos da operação com uma estimativa de revenda. A assessoria ajuda a avaliar os riscos antes da decisão.'],
-    ['Para morar','Defina as regiões e o orçamento. Na análise de cada opção, confira se há financiamento e como funciona a entrega das chaves.']
+    ['Compra para investimento','Compare o custo total de aquisição com uma estimativa conservadora de revenda. Inclua despesas de reforma e manutenção e considere quanto tempo o imóvel pode ficar sem gerar receita.'],
+    ['Compra para moradia','Defina o orçamento e a data em que precisa se mudar. Para cada imóvel, confira as condições de financiamento, a ocupação e o prazo provável para ter acesso às chaves.']
   ];
   const pricing=broker?'':`<section class="fee-band" id="fees"><div class="editorial-inner">
     <h2>Quanto custa a assessoria</h2>
     <dl class="fee-list"><div><dt>20% <span>sobre o arremate</span></dt><dd>Acompanhamento até a entrega das chaves.</dd></div>
     <div><dt>50% <span>sobre o lucro positivo</span></dt><dd>Parceria com acompanhamento até a venda.</dd></div></dl>
-    <p>As condições são definidas em contrato. A revenda e o lucro dependem de cada operação.</p>
+    <p>Os percentuais remuneram a assessoria. Antes de contratar, confira o que está incluído e quais despesas entram no cálculo do lucro, conforme o contrato.</p>
   </div></section>`;
   const faq=broker?[
-    ['Quais dados preciso ter em mãos?','Cidade, bairro, tipo, área aproximada e valor pretendido. Você pode explicar detalhes adicionais na primeira conversa.'],
-    ['Meu imóvel será anunciado ao preencher o formulário?','O formulário é um pedido de atendimento. O encaminhamento é feito pela corretora depois da conversa. O cadastro nesta página não publica o imóvel no QuintoAndar.']
+    ['Quais dados preciso enviar no primeiro contato?','Cidade, bairro, tipo de imóvel, área aproximada e valor pretendido. Informe se o imóvel tem vaga, se está ocupado e a partir de quando pode receber visitas.'],
+    ['E se eu ainda estiver em dúvida sobre o preço?','Informe a faixa de valor que tem em mente. Na conversa, descreva o estado de conservação, as despesas do imóvel e o prazo que você pretende cumprir.'],
+    ['O envio do formulário publica o anúncio?','O cadastro abre um pedido de atendimento. A corretora combina os próximos passos com você antes de encaminhar o imóvel. Neste site não há publicação automática no QuintoAndar.']
   ]:[
-    ['Posso financiar um imóvel de leilão?','Depende da modalidade e do edital de cada imóvel. Inclua essa preferência no formulário para orientar a busca.'],
-    ['O que preciso informar para começar?','Diga quanto pretende investir, onde busca um imóvel e se a compra é para moradia ou investimento.']
+    ['Posso financiar um imóvel de leilão?','Confira se o edital daquela oferta aceita financiamento e em que prazo o pagamento deve ocorrer. Informe no cadastro se você depende de crédito para fazer a compra.'],
+    ['Quais despesas devo estimar além do lance?','Confira no edital a comissão e os encargos atribuídos ao comprador. Na estimativa, considere também o registro, os tributos e eventuais gastos com reforma ou desocupação.'],
+    ['E se o imóvel estiver ocupado?','A situação de ocupação entra na análise de cada imóvel. Verifique o que está previsto no edital e estime quanto tempo você pode esperar pelas chaves antes de decidir pelo lance.']
   ];
   app.innerHTML=`<div class="public editorial-site ${broker?'broker':'auction'}">
     <div class="site-opening">
@@ -977,13 +974,13 @@ renderPublic=function(broker){
     </div>
     <main>
       <section class="editorial-inner editorial-story" id="how">
-        <div class="story-copy"><h2>${broker?'Como enviar seu imóvel':'Antes do lance'}</h2><p>${description}</p>
+        <div class="story-copy"><h2>${broker?'Preço, prazo e condições do imóvel':'O que avaliar antes do lance'}</h2><p>${description}</p>
           <div class="story-topics">${topics.map(([name,body])=>`<article><h3>${name}</h3><p>${body}</p></article>`).join('')}</div>
         </div>
-        <figure class="story-photo"><img src="assets/${detailPhoto}" alt="" fetchpriority="low" decoding="async"></figure>
+        <figure class="story-photo"><img src="assets/${detailPhoto}" alt="" fetchpriority="low"></figure>
       </section>
       ${pricing}
-      <section class="editorial-inner editorial-faq"><div><h2>Dúvidas frequentes</h2><p>${broker?'O primeiro passo é descrever o imóvel.':'O edital define as condições de cada imóvel.'}</p></div>
+      <section class="editorial-inner editorial-faq"><h2>Dúvidas frequentes</h2>
         <div>${faq.map(([question,answer])=>`<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div>
       </section>
     </main>
