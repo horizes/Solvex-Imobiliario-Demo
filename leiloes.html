@@ -257,6 +257,34 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .fee-list dd { margin: 5px 0 0; font-size: 1.1rem; }
 .editorial-faq details { border-bottom: 1px solid var(--rule); padding: 10px 0 14px; }
 .editorial-faq summary { cursor: pointer; color: var(--accent); font-size: 1.13rem; font-weight: 650; }
+.page-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 14px;
+}
+.public.editorial-site .page-index .btn {
+  min-height: 42px;
+  padding-inline: 0;
+  font-size: .96rem;
+  white-space: normal;
+  text-align: start;
+}
+.analysis-band { background: color-mix(in srgb,var(--paper) 92%,var(--accent)); padding-block: clamp(44px,7vw,100px); }
+.analysis-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,8vw,120px); }
+.analysis-layout p, .editorial-definitions dd, .editorial-steps p { max-width: 58ch; margin-top: 12px; font-size: 1.05rem; }
+.editorial-example { margin-top: 32px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.editorial-example h3 { font-size: 1.15rem; }
+.editorial-definitions { margin: 0; }
+.editorial-definitions > div { border-top: 1px solid var(--rule); padding-block: 17px; }
+.editorial-definitions dt { color: var(--accent); font-size: 1.12rem; font-weight: 600; }
+.editorial-definitions dd { margin: 6px 0 0; color: var(--muted); }
+.journey-layout { padding-block: clamp(44px,7vw,100px); }
+.editorial-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 32px; margin: 26px 0 30px; padding: 0; list-style-position: inside; }
+.editorial-steps li { border-top: 1px solid var(--rule); padding-top: 15px; }
+.editorial-steps li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
+.editorial-steps h3 { display: inline; font-size: 1.13rem; }
+.public.editorial-site .journey-layout .btn { white-space: normal; }
 .site-footer { border-top: 1px solid var(--rule); padding: 36px 0 44px; background: color-mix(in srgb,var(--paper) 94%,var(--accent)); }
 .site-footer > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
 .site-footer b { font: 600 1.2rem var(--sans); color: var(--accent); }
@@ -312,6 +340,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .site-header .btn { white-space: normal; line-height: 1.15; }
   .editorial-hero { min-height: clamp(485px, 76svh, 660px); padding-block: 120px 40px; }
   .editorial-story, .editorial-faq { grid-template-columns: minmax(0, 1fr); }
+  .analysis-layout, .editorial-steps { grid-template-columns: minmax(0,1fr); }
+  .page-index { gap: 2px 18px; }
   .broker .story-copy, .broker .story-photo { grid-column: auto; grid-row: auto; }
   .editorial-intro h1 { max-width: 17ch; font-size: clamp(2.45rem, 9.6vw, 4rem); text-wrap: wrap; }
   .editorial-photo img { object-position: 61% 38%; }
@@ -947,6 +977,36 @@ renderPublic=function(broker){
     ['Compra para investimento','Compare o custo total de aquisição com uma estimativa conservadora de revenda. Inclua despesas de reforma e manutenção e considere quanto tempo o imóvel pode ficar sem gerar receita.'],
     ['Compra para moradia','Defina o orçamento e a data em que precisa se mudar. Para cada imóvel, confira as condições de financiamento, a ocupação e o prazo provável para ter acesso às chaves.']
   ];
+  const analysis=broker?{
+    title:'O que pesa no preço',
+    intro:'Bairro e metragem ajudam a encontrar referências. Para comparar imóveis parecidos, vale olhar o que muda o custo e o uso no dia a dia.',
+    points:[
+      ['Compare imóveis equivalentes','Priorize referências do mesmo bairro, com área, conservação e número de vagas semelhantes. Um valor anunciado serve como referência inicial para a conversa.'],
+      ['Olhe o custo mensal completo','Na locação, considere aluguel, condomínio e outros encargos aplicáveis. Dois imóveis com o mesmo aluguel podem exigir orçamentos mensais diferentes.'],
+      ['Combine a disponibilidade','Informe se o imóvel está ocupado, se há reparos previstos e quais horários funcionam para visitas. Esses dados ajudam a preparar um anúncio que condiz com a situação do imóvel.']
+    ],
+    exampleTitle:'Quando a data de entrega muda o plano',
+    example:'Se o imóvel está em reforma e ainda não pode receber visitas, vale separar o que já pode ser preparado, como dados e referências de preço, do que depende da conclusão da obra, como as fotos finais.'
+  }:{
+    title:'O que entra na conta da compra',
+    intro:'Antes de comparar dois lances, organize as condições de cada imóvel. A diferença de preço pode perder importância quando os prazos e as despesas são diferentes.',
+    points:[
+      ['Condições do edital','Confira o prazo de pagamento, as formas aceitas e as despesas atribuídas ao comprador. Se depender de crédito, verifique se a modalidade aceita financiamento.'],
+      ['Custos antes e depois da aquisição','Separe o lance das despesas estimadas com comissão, documentação, registro, conservação e reforma. Marque o que ainda precisa de confirmação.'],
+      ['Ocupação e prazo','Registre o que se sabe sobre a ocupação e quanto tempo você pode esperar pelas chaves. Para revenda, considere também o período em que o capital ficará comprometido.']
+    ],
+    exampleTitle:'Quando o lance menor pode custar mais',
+    example:'Imagine dois imóveis semelhantes. O primeiro tem lance menor, mas pode exigir reforma e demorar mais para ficar disponível. O segundo custa mais na entrada. Compare a despesa total estimada e a data em que cada um poderá ser usado ou revendido.'
+  };
+  const journey=broker?[
+    ['Envie os dados do imóvel','Informe localização, metragem, objetivo e contato. Se o preço ainda estiver em aberto, diga quanto tem em mente e se há um prazo que precisa cumprir.'],
+    ['Converse sobre preço e apresentação','A primeira conversa serve para identificar o que já pode ser anunciado e o que precisa ser confirmado, como despesas, fotos e disponibilidade.'],
+    ['Combine anúncio e visitas','A corretora orienta o encaminhamento. Antes de avançar, alinhe quem poderá receber as visitas e quando o imóvel estará disponível.']
+  ]:[
+    ['Defina o que cabe no seu plano','Informe as regiões que aceita, seu orçamento e o prazo para comprar. Diga se depende de financiamento e se aceitaria um imóvel ocupado.'],
+    ['Compare oportunidades','A seleção é organizada com base nesses critérios. Você pode comparar localização, custos estimados, condições do edital e prazo para usar o imóvel.'],
+    ['Decida com o cenário em mãos','Revise os pontos pendentes e as condições da assessoria antes de decidir se quer participar. Se o imóvel sair do orçamento ou do prazo, volte à seleção.']
+  ];
   const pricing=broker?'':`<section class="fee-band" id="fees"><div class="editorial-inner">
     <h2>Quanto custa a assessoria</h2>
     <dl class="fee-list"><div><dt>20% <span>sobre o arremate</span></dt><dd>Acompanhamento até a entrega das chaves.</dd></div>
@@ -956,11 +1016,13 @@ renderPublic=function(broker){
   const faq=broker?[
     ['Quais dados preciso enviar no primeiro contato?','Cidade, bairro, tipo de imóvel, área aproximada e valor pretendido. Informe se o imóvel tem vaga, se está ocupado e a partir de quando pode receber visitas.'],
     ['E se eu ainda estiver em dúvida sobre o preço?','Informe a faixa de valor que tem em mente. Na conversa, descreva o estado de conservação, as despesas do imóvel e o prazo que você pretende cumprir.'],
+    ['Posso começar mesmo sem fotos?','Sim. Envie a localização, a área aproximada e o estado de conservação. Combine com a corretora quando será possível fotografar o imóvel.'],
     ['O envio do formulário publica o anúncio?','O cadastro abre um pedido de atendimento. A corretora combina os próximos passos com você antes de encaminhar o imóvel. Neste site não há publicação automática no QuintoAndar.']
   ]:[
     ['Posso financiar um imóvel de leilão?','Confira se o edital daquela oferta aceita financiamento e em que prazo o pagamento deve ocorrer. Informe no cadastro se você depende de crédito para fazer a compra.'],
     ['Quais despesas devo estimar além do lance?','Confira no edital a comissão e os encargos atribuídos ao comprador. Na estimativa, considere também o registro, os tributos e eventuais gastos com reforma ou desocupação.'],
-    ['E se o imóvel estiver ocupado?','A situação de ocupação entra na análise de cada imóvel. Verifique o que está previsto no edital e estime quanto tempo você pode esperar pelas chaves antes de decidir pelo lance.']
+    ['E se o imóvel estiver ocupado?','A situação de ocupação entra na análise de cada imóvel. Verifique o que está previsto no edital e estime quanto tempo você pode esperar pelas chaves antes de decidir pelo lance.'],
+    ['Já encontrei um imóvel. Posso começar por ele?','Sim. No primeiro contato, inclua o link da oferta, a cidade e seu objetivo. Esses dados ajudam a identificar o edital e os pontos que precisam ser esclarecidos.']
   ];
   app.innerHTML=`<div class="public editorial-site ${broker?'broker':'auction'}">
     <div class="site-opening">
@@ -973,11 +1035,35 @@ renderPublic=function(broker){
     </div>
     </div>
     <main>
+      <nav class="editorial-inner page-index" aria-label="Nesta página">
+        ${button(broker?'Venda ou locação':'Moradia ou investimento',"document.getElementById('how').scrollIntoView()", 'text-button')}
+        ${button(analysis.title,"document.getElementById('analysis').scrollIntoView()", 'text-button')}
+        ${button('Etapas do atendimento',"document.getElementById('journey').scrollIntoView()", 'text-button')}
+        ${broker?'':button('Honorários',"document.getElementById('fees').scrollIntoView()", 'text-button')}
+      </nav>
       <section class="editorial-inner editorial-story" id="how">
         <div class="story-copy"><h2>${broker?'Preço, prazo e condições do imóvel':'O que avaliar antes do lance'}</h2><p>${description}</p>
           <div class="story-topics">${topics.map(([name,body])=>`<article><h3>${name}</h3><p>${body}</p></article>`).join('')}</div>
         </div>
         <figure class="story-photo"><img src="assets/${detailPhoto}" alt="" fetchpriority="low"></figure>
+      </section>
+      <section class="analysis-band" id="analysis">
+        <div class="editorial-inner analysis-layout">
+          <div><h2>${analysis.title}</h2><p>${analysis.intro}</p>
+            <aside class="editorial-example"><h3>${analysis.exampleTitle}</h3><p>${analysis.example}</p></aside>
+          </div>
+          <dl class="editorial-definitions">
+            ${analysis.points.map(([name,body])=>`<div><dt>${name}</dt><dd>${body}</dd></div>`).join('')}
+          </dl>
+        </div>
+      </section>
+      <section class="editorial-inner journey-layout" id="journey">
+        <h2>Do primeiro contato à decisão</h2>
+        <ol class="editorial-steps">
+          ${journey.map(([name,body])=>`<li><h3>${name}</h3><p>${body}</p></li>`).join('')}
+        </ol>
+        <div class="row">${broker?button('Enviar imóvel para venda',"publicLead('Venda')"):button('Iniciar busca para investimento',"publicLead('Investidor')")}
+          ${broker?button('Enviar imóvel para locação',"publicLead('Locação')",'secondary'):button('Iniciar busca para moradia',"publicLead('Moradia')",'secondary')}</div>
       </section>
       ${pricing}
       <section class="editorial-inner editorial-faq"><h2>Dúvidas frequentes</h2>
