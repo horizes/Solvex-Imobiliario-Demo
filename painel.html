@@ -202,8 +202,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .public.editorial-site .text-button { background: none; color: var(--accent); border: 0; padding: 8px; }
 .public.editorial-site .text-button:hover, .site-wordmark:hover { text-decoration: underline; text-underline-offset: 4px; }
 .public.editorial-site .btn::after { content: none; }
-.public.editorial-site .btn:hover { transform: none; box-shadow: 0 0 0 1px currentColor; }
-.public.editorial-site .text-button:hover { box-shadow: none; }
+.public.editorial-site .btn:hover { transform: none; }
 
 .site-opening .site-wordmark { color: #fffdf7; }
 .public.editorial-site .site-opening .text-button { color: #fffdf7; }
@@ -360,6 +359,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-intro { animation: none; }
+}
+
+/* Feedback de interação nos sites públicos e seus formulários. */
+@media (prefers-reduced-motion: no-preference) {
+  .public.editorial-site .btn,
+  .public .booking-wrap .btn,
+  body:has(.editorial-site) #modal .btn {
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out,
+      background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .public.editorial-site .btn:not(.text-button, :disabled):hover,
+    .public .booking-wrap .btn:not(:disabled):hover,
+    body:has(.editorial-site) #modal .btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px #141c2326;
+    }
+  }
+
+  .public.editorial-site .btn:not(.text-button, :disabled):active,
+  .public .booking-wrap .btn:not(:disabled):active,
+  body:has(.editorial-site) #modal .btn:not(:disabled):active {
+    transform: translateY(1px) scale(.985);
+    box-shadow: none;
+    transition-duration: 80ms;
+  }
 }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Assessoria de Leilões","url":"https://horizes.github.io/Solvex-Imobiliario-Demo/leiloes.html","areaServed":"BR","description":"Assessoria para investidores e compradores de imóveis de leilão."},{"@type":"RealEstateAgent","name":"Corretora de Imóveis","url":"https://horizes.github.io/Solvex-Imobiliario-Demo/corretagem.html","areaServed":"BR","description":"Atendimento a proprietários interessados em vender ou alugar imóveis."}]}</script>
